@@ -1,18 +1,19 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Customer
-Route::view('/', 'pages.home')->name('home');
+// Halaman Customer (Tanpa Login)
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/reviews', [HomeController::class, 'storeReview'])->name('reviews.store');
 
-// Autentikasi Customer & Admin (Email & Password)
-Route::get('/auth', [AuthController::class, 'show'])->name('auth');
-Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');
-Route::post('/auth/register', [AuthController::class, 'register'])->name('auth.register');
+// Autentikasi Khusus Admin
+Route::get('/admin/login', [AuthController::class, 'show'])->name('auth');
+Route::post('/admin/login', [AuthController::class, 'login'])->name('auth.login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Halaman Admin (Slicing FE dulu sebelum masuk backend admin)
+// Halaman Admin (Slicing FE dulu sebelum pasang middleware admin)
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
     Route::view('/orders', 'admin.orders.index')->name('orders');

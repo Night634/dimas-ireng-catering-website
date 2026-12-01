@@ -97,42 +97,45 @@ $menus = [
     ]
 ];
 
-$testimonials = [
-    [
+$defaultReviews = collect([
+    (object) [
         'quote' => 'Pesan 250 pax Bento Nasi Kuning untuk acara gathering kantor tahunan di Sudirman. Pengiriman tiba 45 menit sebelum acara mulai, masakan masih hangat, dan semua divisi memuji kelembutan ayam suwirnya.',
-        'author' => 'Raden Arya Kusuma',
-        'context' => 'Google Review • 250 Pax Bento',
+        'author_name' => 'Raden Arya Kusuma',
+        'event_context' => 'PT Mitra Indonesia • 250 Pax Bento',
         'rating' => 5,
-        'date' => 'Oktober 2026'
+        'created_at' => now()->subDays(18),
     ],
-    [
+    (object) [
         'quote' => 'Tumpeng Mini Syukuran untuk acara 7 bulanan anak saya cantik sekali kemasannya. Tamu-tamu bawa pulang dan bilang rasanya otentik kayak masakan rumahan keluarga. CS Dimas Ireng juga sangat responsif saat ganti jam kirim.',
-        'author' => 'dr. Dian Anggraini',
-        'context' => 'Google Review • 60 Pax Tumpeng',
+        'author_name' => 'dr. Dian Anggraini',
+        'event_context' => 'Acara Syukuran Keluarga • 60 Pax',
         'rating' => 5,
-        'date' => 'November 2026'
+        'created_at' => now()->subDays(9),
     ],
-    [
+    (object) [
         'quote' => 'Ayam Bakar Madu Ireng bumbunya meresap sampai ke dalam, tidak kering sama sekali. Sudah 4 kali pesan untuk pengajian keluarga besar di daerah Duren Sawit. Porsinya pas, sambal bajaknya nagih banget!',
-        'author' => 'H. Syaiful Anwar',
-        'context' => 'Google Review • 120 Pax Nasi Box',
+        'author_name' => 'H. Syaiful Anwar',
+        'event_context' => 'Pengajian Rutin • 120 Pax Nasi Box',
         'rating' => 5,
-        'date' => 'November 2026'
-    ]
-];
+        'created_at' => now()->subDays(3),
+    ],
+]);
+
+$displayReviews = (isset($reviews) && $reviews->count() > 0) ? $reviews : $defaultReviews;
 
 $addressFull = 'Jl. Delima 2 Gg. 10 No.129, RT.8/RW.3, Malaka Sari, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13460';
-$gmapsEmbedUrl = 'https://maps.google.com/maps?q=' . urlencode($addressFull) . '&t=&z=16&ie=UTF8&iwloc=&output=embed';
-$gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($addressFull);
+// Iframe menunjuk langsung ke titik bisnis Dimas Ireng Catering
+$gmapsEmbedUrl = 'https://maps.google.com/maps?q=' . urlencode('Dimas Ireng Catering, Jl. Delima 2 Gg. 10 No.129, Malaka Sari, Duren Sawit, Jakarta Timur') . '&t=&z=17&ie=UTF8&iwloc=B&output=embed';
+// Link langsung ke profil Google Maps Dimas Ireng Catering
+$gmapsDirectUrl = 'https://maps.app.goo.gl/PhPoBbz5vJLA2fyu8';
 @endphp
 
 <div x-data="cateringApp({{ json_encode($menus) }})" class="min-h-screen flex flex-col bg-parchment font-sans">
 
-    <!-- 1. STICKY EDITORIAL HEADER -->
+    <!-- 1. STICKY EDITORIAL HEADER (Tanpa Login Customer) -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Logo -->
                 <div class="flex items-center gap-3.5">
                     <a href="{{ route('home') }}" class="flex items-center gap-3 group">
                         <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center p-0.5 bg-cream group-hover:scale-105 transition-transform">
@@ -155,41 +158,22 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
                 <!-- Center Navigation -->
                 <nav class="hidden lg:flex items-center gap-7 font-sans text-sm font-medium text-charcoal/80">
                     <a href="#katalog" class="hover:text-heritage-primary transition-colors">Katalog Sajian</a>
-                    <a href="#testimoni" class="hover:text-heritage-primary transition-colors">Ulasan Google</a>
+                    <a href="#testimoni" class="hover:text-heritage-primary transition-colors">Ulasan Pelanggan</a>
                     <a href="#lokasi" class="hover:text-heritage-primary transition-colors">Lokasi & Kontak</a>
                     @if(auth()->check() && auth()->user()->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="text-xs px-3.5 py-1.5 rounded-full bg-cream border border-cream-border text-heritage-primary font-semibold hover:border-gold transition-colors">
-                            Panel Dapur →
+                        <a href="{{ route('admin.dashboard') }}" class="text-xs px-3.5 py-1.5 rounded-full bg-gold-amber text-charcoal font-semibold hover:bg-gold transition-colors">
+                            Panel Admin →
                         </a>
                     @endif
                 </nav>
 
-                <!-- Right Daftar Tanya WA & Auth -->
+                <!-- Right Daftar Menu Konsultasi WA -->
                 <div class="flex items-center gap-2.5">
-                    <!-- Tombol Daftar Menu Pilihan Konsultasi WA -->
-                    <button @click="inquiryDrawerOpen = true" class="relative h-11 px-3.5 rounded-xl bg-cream hover:bg-gold/15 border border-cream-border text-charcoal flex items-center gap-2 transition-all active:scale-95" aria-label="Daftar Menu Konsultasi">
+                    <button @click="inquiryDrawerOpen = true" class="relative h-11 px-4 rounded-xl bg-gold-amber hover:bg-gold text-charcoal flex items-center gap-2 transition-all shadow-2xs active:scale-95" aria-label="Daftar Menu Konsultasi">
                         <x-icon.besek class="w-5 h-5 text-charcoal" />
-                        <span class="hidden sm:inline text-xs font-semibold">Pilihan Menu</span>
-                        <span x-show="inquiryList.length > 0" x-transition.scale x-text="totalInquiryBoxes" class="min-w-[20px] h-5 px-1.5 rounded-full bg-gold-amber text-charcoal font-sans text-[11px] font-semibold flex items-center justify-center"></span>
+                        <span class="text-xs font-semibold uppercase tracking-wider">Pilihan Menu</span>
+                        <span x-show="inquiryList.length > 0" x-transition.scale x-text="totalInquiryBoxes" class="min-w-[20px] h-5 px-1.5 rounded-full bg-charcoal text-gold-amber font-sans text-[11px] font-semibold flex items-center justify-center"></span>
                     </button>
-
-                    @auth
-                        <div class="hidden sm:flex items-center gap-2">
-                            <span class="px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-xs font-semibold text-charcoal">
-                                Halo, {{ explode(' ', Auth::user()->name)[0] }}
-                            </span>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="h-11 px-4 rounded-xl bg-white hover:bg-rose-50 border border-cream-border hover:border-rose-200 text-xs font-semibold text-rose-600 transition-colors">
-                                    Keluar
-                                </button>
-                            </form>
-                        </div>
-                    @else
-                        <a href="{{ route('auth') }}" class="hidden sm:inline-flex items-center justify-center h-11 px-5 rounded-xl bg-gold-amber hover:bg-gold text-charcoal font-sans text-xs font-semibold uppercase tracking-wider transition-all shadow-xs active:scale-95">
-                            Masuk
-                        </a>
-                    @endauth
 
                     <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden h-11 w-11 rounded-xl border border-cream-border bg-cream text-charcoal flex items-center justify-center">
                         <svg x-show="!mobileMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -204,16 +188,9 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
             <a href="#katalog" @click="mobileMenuOpen = false" class="block py-2.5 px-3.5 rounded-xl text-sm font-medium hover:bg-parchment">Katalog Sajian</a>
             <a href="#testimoni" @click="mobileMenuOpen = false" class="block py-2.5 px-3.5 rounded-xl text-sm font-medium hover:bg-parchment">Ulasan Pelanggan</a>
             <a href="#lokasi" @click="mobileMenuOpen = false" class="block py-2.5 px-3.5 rounded-xl text-sm font-medium hover:bg-parchment">Lokasi & Kontak Dapur</a>
-            <div class="pt-2 flex gap-2.5">
-                @auth
-                    <form method="POST" action="{{ route('logout') }}" class="flex-1">
-                        @csrf
-                        <button type="submit" class="w-full h-11 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold uppercase tracking-wider">Keluar ({{ explode(' ', Auth::user()->name)[0] }})</button>
-                    </form>
-                @else
-                    <a href="{{ route('auth') }}" class="flex-1 h-11 rounded-xl bg-gold-amber hover:bg-gold text-charcoal text-xs font-semibold uppercase tracking-wider flex items-center justify-center transition-colors">Masuk / Daftar</a>
-                @endauth
-            </div>
+            @if(auth()->check() && auth()->user()->isAdmin())
+                <a href="{{ route('admin.dashboard') }}" class="block py-2.5 px-3.5 rounded-xl bg-gold-amber text-charcoal text-xs font-semibold uppercase tracking-wider text-center">Panel Admin →</a>
+            @endif
         </div>
     </header>
 
@@ -393,53 +370,58 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
         </div>
     </section>
 
-    <!-- 5. EDITORIAL TESTIMONIALS (CONNECTED TO GOOGLE MAPS REVIEWS) -->
+    <!-- 5. ULASAN PELANGGAN (GRATIS: FORM ULASAN LANGSUNG DI WEB TANPA LOGIN + LINK GOOGLE MAPS) -->
     <section id="testimoni" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12 w-full">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div class="max-w-2xl">
                 <span class="inline-flex items-center gap-1.5 h-7 px-3.5 rounded-full bg-cream border border-cream-border text-heritage-primary font-sans text-xs font-semibold uppercase tracking-wider">
-                    ★ 4.9 / 5.0 Ulasan Google Maps
+                    ★ 4.9 / 5.0 Ulasan Pelanggan
                 </span>
                 <h2 class="font-serif text-2xl sm:text-3xl lg:text-[38px] lg:leading-[1.2] font-bold text-charcoal tracking-[-0.015em] mt-3">
                     Hajatan Sukses Bersama Dimas Ireng
                 </h2>
                 <p class="font-sans text-sm sm:text-base font-normal text-charcoal/70 mt-2">
-                    Ulasan terverifikasi dari pelanggan hajatan, kantor, dan keluarga di Jabodetabek.
+                    Bagikan pengalaman acara Anda langsung di sini tanpa perlu login, atau tinggalkan ulasan di profil Google Maps kami.
                 </p>
             </div>
 
-            <!-- CTA untuk Menulis Review Langsung ke Google Maps -->
+            <!-- Tombol Tulis Ulasan di Web (Tanpa Login) & Link Google Maps -->
             <div class="flex flex-wrap items-center gap-3 font-sans">
+                <button type="button" @click="reviewModalOpen = true"
+                        class="h-11 px-5 rounded-xl bg-gold-amber hover:bg-gold text-charcoal text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-all shadow-2xs active:scale-95">
+                    <span>✎ Tulis Ulasan Anda</span>
+                </button>
                 <a href="{{ $gmapsDirectUrl }}" target="_blank" rel="noopener noreferrer"
                    class="h-11 px-5 rounded-xl bg-white hover:bg-cream border border-cream-border hover:border-gold text-charcoal text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors shadow-2xs">
-                    <span>Tulis Ulasan di Google Maps</span>
+                    <span>Ulas di Google Maps</span>
                     <span>↗</span>
                 </a>
             </div>
         </div>
 
-        <div class="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto pb-4 md:pb-0 snap-x snap-mandatory no-scrollbar">
-            @foreach($testimonials as $item)
-            <article class="min-w-[85%] sm:min-w-[60%] md:min-w-0 snap-center bg-white rounded-2xl p-6 sm:p-7 border border-cream-border flex flex-col justify-between shadow-2xs">
+        <!-- Daftar Ulasan dari Database MySQL -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @foreach($displayReviews as $item)
+            <article class="bg-white rounded-2xl p-6 sm:p-7 border border-cream-border flex flex-col justify-between shadow-2xs">
                 <div>
                     <div class="flex items-center justify-between font-sans text-xs pb-4 border-b border-cream-border">
-                        <span class="font-semibold text-heritage-primary flex items-center gap-1">
-                            <span class="text-gold-amber">★★★★★</span>
-                            <span>{{ $item['context'] }}</span>
+                        <span class="font-semibold text-heritage-primary flex items-center gap-1.5">
+                            <span class="text-gold-amber">{{ str_repeat('★', $item->rating) }}</span>
+                            <span>{{ $item->event_context }}</span>
                         </span>
-                        <span class="text-charcoal/50">{{ $item['date'] }}</span>
+                        <span class="text-charcoal/50">{{ $item->created_at->translatedFormat('M Y') }}</span>
                     </div>
                     <blockquote class="font-sans text-sm sm:text-[15px] font-normal text-charcoal/85 leading-relaxed mt-4">
-                        “{{ $item['quote'] }}”
+                        “{{ $item->quote }}”
                     </blockquote>
                 </div>
 
                 <div class="mt-6 pt-4 border-t border-cream-border flex items-center justify-between font-sans">
                     <div>
-                        <p class="font-semibold text-sm text-charcoal">{{ $item['author'] }}</p>
+                        <p class="font-semibold text-sm text-charcoal">{{ $item->author_name }}</p>
                         <p class="text-xs font-medium text-emerald-700 flex items-center gap-1 mt-0.5">
                             <x-icon.halal-stamp class="w-3.5 h-3.5 text-emerald-600" />
-                            Ulasan Terverifikasi Google
+                            Pelanggan Dimas Ireng Catering
                         </p>
                     </div>
                 </div>
@@ -448,7 +430,7 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
         </div>
     </section>
 
-    <!-- 6. CONTACT US & GOOGLE MAPS SECTION (DUREN SAWIT, JAKARTA TIMUR) -->
+    <!-- 6. CONTACT US & GOOGLE MAPS SECTION (DIRECT KE DIMAS IRENG CATERING) -->
     <section id="lokasi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 w-full">
         <div class="rounded-3xl bg-white border border-cream-border shadow-ambient overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <!-- Left Info Column (5 Cols) -->
@@ -560,7 +542,7 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
                         </p>
                         <p class="pt-1">
                             <a href="{{ $gmapsDirectUrl }}" target="_blank" rel="noopener noreferrer" class="text-gold-dim hover:underline font-semibold">
-                                Lihat Titik Lokasi di Google Maps ↗
+                                Lihat Profil Dimas Ireng Catering di Google Maps ↗
                             </a>
                         </p>
                         <p class="text-white font-semibold">
@@ -596,13 +578,73 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
                 <p>© 2026 Dimas Ireng Catering. Seluruh Hak Cipta Dilindungi.</p>
                 <div class="flex items-center gap-5">
                     <a href="#lokasi" class="hover:text-white transition-colors">Lokasi Dapur</a>
-                    <a href="#testimoni" class="hover:text-white transition-colors">Ulasan Google</a>
+                    <a href="#testimoni" class="hover:text-white transition-colors">Ulasan Pelanggan</a>
+                    <a href="{{ route('auth') }}" class="hover:text-gold-dim transition-colors">Akses Admin</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- 8. POP-UP PILIH MENU, PORSI & LANGSUNG TANYA WHATSAPP -->
+    <!-- 8. POP-UP FORM TULIS ULASAN PELANGGAN (TANPA LOGIN) -->
+    <div x-show="reviewModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs"
+         x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+        
+        <div @click.away="reviewModalOpen = false" x-show="reviewModalOpen"
+             x-transition:enter="transition ease-out duration-250" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+             class="relative w-full max-w-lg bg-white rounded-3xl shadow-ambient border border-cream-border p-6 sm:p-8">
+            
+            <button @click="reviewModalOpen = false" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream hover:bg-gold-amber/30 border border-cream-border text-charcoal flex items-center justify-center text-xs">
+                ✕
+            </button>
+
+            <span class="font-sans text-xs font-semibold uppercase tracking-wider text-heritage-primary">Bagikan Pengalaman Anda</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mt-1">Tulis Ulasan Katering</h3>
+            <p class="font-sans text-xs text-charcoal/70 mt-1">Tidak perlu membuat akun. Masukan Anda sangat berarti bagi pelayanan dapur kami.</p>
+
+            <form method="POST" action="{{ route('reviews.store') }}" class="mt-5 space-y-4 font-sans">
+                @csrf
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Rating Kepuasan <span class="text-rose-600">*</span></label>
+                    <div class="flex items-center gap-2" x-data="{ rating: 5 }">
+                        <input type="hidden" name="rating" :value="rating">
+                        <template x-for="star in 5" :key="star">
+                            <button type="button" @click="rating = star"
+                                    :class="star <= rating ? 'bg-gold-amber text-charcoal border-gold-amber' : 'bg-parchment text-charcoal/40 border-cream-border'"
+                                    class="h-10 px-3.5 rounded-xl border text-xs font-semibold transition-all">
+                                ★ <span x-text="star"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Nama Lengkap / Instansi <span class="text-rose-600">*</span></label>
+                    <input type="text" name="author_name" required placeholder="Contoh: Ibu Siti Aminah / PT Maju Jaya"
+                           class="w-full h-11 px-4 rounded-xl bg-parchment border border-cream-border text-sm focus:outline-none focus:border-gold focus:bg-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Jenis Acara & Jumlah Porsi (Opsional)</label>
+                    <input type="text" name="event_context" placeholder="Contoh: Syukuran Aqiqah • 80 Pax Nasi Box"
+                           class="w-full h-11 px-4 rounded-xl bg-parchment border border-cream-border text-sm focus:outline-none focus:border-gold focus:bg-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Ceritakan Pengalaman Anda <span class="text-rose-600">*</span></label>
+                    <textarea name="quote" rows="3" required minlength="10" placeholder="Bagaimana rasa masakan, kemasan, dan ketepatan waktu pengiriman kami?"
+                              class="w-full p-3.5 rounded-xl bg-parchment border border-cream-border text-sm focus:outline-none focus:border-gold focus:bg-white"></textarea>
+                </div>
+
+                <button type="submit" class="w-full h-12 rounded-xl bg-gold-amber hover:bg-gold text-charcoal text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all">
+                    <span>Kirim Ulasan Sekarang</span>
+                    <span>→</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. POP-UP PILIH MENU, PORSI & LANGSUNG TANYA WHATSAPP -->
     <div x-show="activeModalMenu" x-cloak class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-charcoal/60 backdrop-blur-xs"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
          x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
@@ -669,7 +711,6 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
                             </div>
                         </div>
 
-                        <!-- Dua Opsi Tombol: Simpan ke Daftar Konsultasi atau Langsung Tanya WA -->
                         <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans">
                             <button type="button" @click="addToInquiryList()" class="h-12 px-4 rounded-xl bg-cream hover:bg-gold/20 border border-cream-border text-charcoal text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
                                 <span>+ Simpan ke Daftar</span>
@@ -685,7 +726,7 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
         </div>
     </div>
 
-    <!-- 9. SLIDE-OVER DRAWER: DAFTAR MENU PILIHAN UNTUK KONSULTASI WA -->
+    <!-- 10. SLIDE-OVER DRAWER: DAFTAR MENU PILIHAN UNTUK KONSULTASI WA -->
     <div x-show="inquiryDrawerOpen" x-cloak class="fixed inset-0 z-50 flex justify-end bg-charcoal/55 backdrop-blur-xs"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
         <div @click.away="inquiryDrawerOpen = false" x-show="inquiryDrawerOpen"
@@ -740,7 +781,7 @@ $gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' . urlencode
         </div>
     </div>
 
-    <!-- 10. FLOATING WHATSAPP CS WIDGET -->
+    <!-- 11. FLOATING WHATSAPP CS WIDGET -->
     <div x-data="{ waOpen: false }" class="fixed bottom-5 right-5 z-40 font-sans">
         <div x-show="waOpen" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100"
              class="mb-3 w-72 sm:w-80 bg-white rounded-2xl shadow-ambient border border-cream-border overflow-hidden">
@@ -789,6 +830,7 @@ function cateringApp(initialMenus) {
         sortBy: 'popular',
         mobileMenuOpen: false,
         inquiryDrawerOpen: false,
+        reviewModalOpen: false,
         booking: {
             date: '2026-12-10',
             time: '12:00 WIB (Siang)',
