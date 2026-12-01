@@ -3,7 +3,7 @@
 @section('title', 'Keranjang & Konfirmasi Pengantaran — Dimas Ireng Catering')
 
 @section('content')
-<div x-data="checkoutApp()" class="min-h-screen flex flex-col bg-parchment">
+<div x-data="checkoutApp()" class="min-h-screen flex flex-col bg-parchment font-sans">
 
     <!-- Top Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-border">
@@ -16,15 +16,15 @@
                 </div>
                 <div>
                     <span class="font-serif font-bold text-base sm:text-lg text-charcoal block leading-none">Dimas Ireng</span>
-                    <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-heritage-primary mt-1 block">Nusantara Heritage</span>
+                    <span class="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-heritage-primary mt-1 block">Nusantara Heritage</span>
                 </div>
             </a>
 
-            <div class="flex items-center gap-3">
-                <a href="{{ route('home') }}" class="text-xs sm:text-sm font-semibold text-charcoal/75 hover:text-heritage-primary transition-colors">
+            <div class="flex items-center gap-3 font-sans">
+                <a href="{{ route('home') }}" class="text-xs sm:text-sm font-medium text-charcoal/75 hover:text-heritage-primary transition-colors">
                     ← Kembali ke Katalog
                 </a>
-                <a href="{{ route('auth') }}" class="h-10 px-4 rounded-xl bg-cream border border-cream-border hover:border-gold text-xs font-bold text-charcoal flex items-center justify-center transition-colors">
+                <a href="{{ route('auth') }}" class="h-10 px-4 rounded-xl bg-cream border border-cream-border hover:border-gold text-xs font-semibold text-charcoal flex items-center justify-center transition-colors">
                     Masuk
                 </a>
             </div>
@@ -35,11 +35,11 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full flex-1">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-cream-border">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-heritage-primary">Tahap 01 dari 02 • Pesanan Anda</span>
-                <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-charcoal mt-1">Keranjang & Konfirmasi Pengantaran</h1>
+                <span class="font-sans text-xs font-semibold uppercase tracking-widest text-heritage-primary">Tahap 01 dari 02 • Pesanan Anda</span>
+                <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-charcoal tracking-[-0.015em] mt-1">Keranjang & Konfirmasi Pengantaran</h1>
             </div>
 
-            <div class="flex items-center gap-2 text-xs font-bold">
+            <div class="flex items-center gap-2 font-sans text-xs font-semibold">
                 <span class="px-3.5 py-2 rounded-full bg-gold-amber text-charcoal">1. Periksa Pesanan</span>
                 <span class="text-charcoal/30">•••</span>
                 <span class="px-3.5 py-2 rounded-full bg-white border border-cream-border text-charcoal/50">2. Selesaikan Pembayaran</span>
@@ -49,7 +49,7 @@
         <!-- 2-Column Checkout Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
 
-            <!-- LEFT COLUMN (7 Cols): Slot, Itemized List, Customer Form, Payment Method -->
+            <!-- LEFT COLUMN (7 Cols) -->
             <div class="lg:col-span-7 space-y-6">
 
                 <!-- 1. Verified Event Slot Banner -->
@@ -59,25 +59,25 @@
                             <x-icon.armada-box class="w-5 h-5 text-charcoal" />
                         </div>
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-heritage-primary">Slot Acara Terverifikasi</span>
+                            <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-heritage-primary">Slot Acara Terverifikasi</span>
                             <p class="font-serif font-bold text-lg text-charcoal mt-0.5" x-text="scheduleText"></p>
-                            <p class="text-xs text-charcoal/70 mt-0.5">Jaminan tiba 45 menit sebelum waktu santap dimulai.</p>
+                            <p class="font-sans text-xs font-normal text-charcoal/70 mt-0.5">Jaminan tiba 45 menit sebelum waktu santap dimulai.</p>
                         </div>
                     </div>
-                    <button @click="editingSchedule = !editingSchedule" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-white border border-cream-border hover:border-gold text-xs font-bold text-charcoal transition-colors">
+                    <button @click="editingSchedule = !editingSchedule" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-white border border-cream-border hover:border-gold font-sans text-xs font-semibold text-charcoal transition-colors">
                         Ubah Jadwal
                     </button>
                 </div>
 
                 <!-- Inline Schedule Editor -->
-                <div x-show="editingSchedule" x-collapse x-cloak class="rounded-2xl bg-white border border-cream-border p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div x-show="editingSchedule" x-collapse x-cloak class="rounded-2xl bg-white border border-cream-border p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
                     <div>
-                        <label class="block text-xs font-bold text-charcoal mb-1.5">Tanggal Acara</label>
-                        <input type="date" x-model="eventDate" class="w-full h-11 px-3.5 rounded-xl bg-parchment border border-cream-border text-sm">
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Tanggal Acara</label>
+                        <input type="date" x-model="eventDate" class="w-full h-11 px-3.5 rounded-xl bg-parchment border border-cream-border text-sm font-medium">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-charcoal mb-1.5">Jam Pengiriman</label>
-                        <select x-model="eventTime" class="w-full h-11 px-3.5 rounded-xl bg-parchment border border-cream-border text-sm">
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Jam Pengiriman</label>
+                        <select x-model="eventTime" class="w-full h-11 px-3.5 rounded-xl bg-parchment border border-cream-border text-sm font-medium">
                             <option value="10:00 WIB Pagi">10:00 WIB Pagi</option>
                             <option value="12:00 WIB Siang">12:00 WIB Siang</option>
                             <option value="18:30 WIB Malam">18:30 WIB Malam</option>
@@ -89,10 +89,10 @@
                 <section class="rounded-2xl bg-white border border-cream-border p-6">
                     <div class="flex items-center justify-between mb-5">
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-heritage-primary">Rincian Hidangan</span>
+                            <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-heritage-primary">Rincian Hidangan</span>
                             <h2 class="font-serif font-bold text-xl text-charcoal">Daftar Sajian Pilihan</h2>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-cream border border-cream-border text-xs font-bold text-charcoal" x-text="items.length + ' Menu Berbeda'"></span>
+                        <span class="px-3 py-1 rounded-full bg-cream border border-cream-border font-sans text-xs font-semibold text-charcoal" x-text="items.length + ' Menu Berbeda'"></span>
                     </div>
 
                     <div class="space-y-4">
@@ -101,20 +101,20 @@
                                 <div class="flex items-start gap-3.5">
                                     <img :src="item.image" :alt="item.name" class="w-16 h-16 rounded-xl object-cover shrink-0">
                                     <div>
-                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-amber/25 text-heritage-primary text-[10px] font-bold uppercase tracking-wider" x-text="item.badge"></span>
-                                        <h3 class="font-serif font-bold text-base text-charcoal mt-1" x-text="item.name"></h3>
-                                        <p class="text-xs text-charcoal/70 mt-0.5" x-text="item.variant"></p>
-                                        <p x-show="item.notes" class="mt-1.5 inline-block px-2.5 py-0.5 rounded-lg bg-white border border-cream-border text-[11px] text-charcoal/75 italic" x-text="'Catatan: ' + item.notes"></p>
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-amber/25 text-heritage-primary font-sans text-[10px] font-semibold uppercase tracking-wider" x-text="item.badge"></span>
+                                        <h3 class="font-serif font-semibold text-base text-charcoal mt-1" x-text="item.name"></h3>
+                                        <p class="font-sans text-xs font-normal text-charcoal/70 mt-0.5" x-text="item.variant"></p>
+                                        <p x-show="item.notes" class="mt-1.5 inline-block px-2.5 py-0.5 rounded-lg bg-white border border-cream-border font-sans text-[11px] text-charcoal/75 italic" x-text="'Catatan: ' + item.notes"></p>
                                     </div>
                                 </div>
 
-                                <div class="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-cream-border">
-                                    <span class="font-bold text-base text-charcoal" x-text="formatRupiah(item.price * item.qty)"></span>
+                                <div class="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-cream-border font-sans">
+                                    <span class="font-semibold text-base text-charcoal tabular-nums" x-text="formatRupiah(item.price * item.qty)"></span>
                                     <div class="flex items-center gap-2 mt-1">
                                         <div class="inline-flex items-center rounded-xl bg-white border border-cream-border p-0.5">
-                                            <button type="button" @click="updateQty(idx, -1)" class="w-7 h-7 rounded-lg hover:bg-cream text-xs font-bold">-</button>
-                                            <span class="px-2.5 text-xs font-bold" x-text="item.qty"></span>
-                                            <button type="button" @click="updateQty(idx, 1)" class="w-7 h-7 rounded-lg hover:bg-cream text-xs font-bold">+</button>
+                                            <button type="button" @click="updateQty(idx, -1)" class="w-7 h-7 rounded-lg hover:bg-cream text-xs font-semibold">-</button>
+                                            <span class="px-2.5 text-xs font-semibold tabular-nums" x-text="item.qty"></span>
+                                            <button type="button" @click="updateQty(idx, 1)" class="w-7 h-7 rounded-lg hover:bg-cream text-xs font-semibold">+</button>
                                         </div>
                                         <button type="button" @click="removeItem(idx)" class="text-xs text-rose-600 hover:underline font-medium ml-1">Hapus</button>
                                     </div>
@@ -127,35 +127,35 @@
                 <!-- 3. Data Pemesan & Lokasi Pengantaran -->
                 <section class="rounded-2xl bg-white border border-cream-border p-6 space-y-5">
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-heritage-primary">Informasi Penanggung Jawab</span>
+                        <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-heritage-primary">Informasi Penanggung Jawab</span>
                         <h2 class="font-serif font-bold text-xl text-charcoal">Data Pemesan & Lokasi Pengantaran</h2>
                     </div>
 
-                    <div class="space-y-4">
+                    <div class="space-y-4 font-sans">
                         <div>
-                            <label class="block text-xs font-bold text-charcoal mb-1.5">Nama Lengkap Pemesan / Instansi <span class="text-rose-600">*</span></label>
+                            <label class="block text-xs font-semibold text-charcoal mb-1.5">Nama Lengkap Pemesan / Instansi <span class="text-rose-600">*</span></label>
                             <input type="text" x-model="customer.name" class="w-full h-12 px-4 rounded-xl bg-parchment border border-cream-border text-sm font-medium focus:outline-none focus:border-gold">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-charcoal mb-1.5">Nomor WhatsApp Aktif <span class="text-rose-600">*</span></label>
+                                <label class="block text-xs font-semibold text-charcoal mb-1.5">Nomor WhatsApp Aktif <span class="text-rose-600">*</span></label>
                                 <input type="tel" x-model="customer.phone" class="w-full h-12 px-4 rounded-xl bg-parchment border border-cream-border text-sm font-medium focus:outline-none focus:border-gold">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-charcoal mb-1.5">Alamat Email Resmi</label>
+                                <label class="block text-xs font-semibold text-charcoal mb-1.5">Alamat Email Resmi</label>
                                 <input type="email" x-model="customer.email" class="w-full h-12 px-4 rounded-xl bg-parchment border border-cream-border text-sm font-medium focus:outline-none focus:border-gold">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-charcoal mb-1.5">Alamat Lengkap Acara / Gedung / Rumah <span class="text-rose-600">*</span></label>
-                            <textarea rows="2" x-model="customer.address" class="w-full p-3.5 rounded-xl bg-parchment border border-cream-border text-sm leading-relaxed focus:outline-none focus:border-gold"></textarea>
+                            <label class="block text-xs font-semibold text-charcoal mb-1.5">Alamat Lengkap Acara / Gedung / Rumah <span class="text-rose-600">*</span></label>
+                            <textarea rows="2" x-model="customer.address" class="w-full p-3.5 rounded-xl bg-parchment border border-cream-border text-sm font-normal leading-relaxed focus:outline-none focus:border-gold"></textarea>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-charcoal mb-1.5">Panduan Kurir & Pintu Bongkar Muat</label>
-                            <input type="text" x-model="customer.landmark" class="w-full h-12 px-4 rounded-xl bg-parchment border border-cream-border text-sm focus:outline-none focus:border-gold">
+                            <label class="block text-xs font-semibold text-charcoal mb-1.5">Panduan Kurir & Pintu Bongkar Muat</label>
+                            <input type="text" x-model="customer.landmark" class="w-full h-12 px-4 rounded-xl bg-parchment border border-cream-border text-sm font-normal focus:outline-none focus:border-gold">
                         </div>
                     </div>
                 </section>
@@ -163,30 +163,32 @@
                 <!-- 4. Skema Pembayaran -->
                 <section class="rounded-2xl bg-white border border-cream-border p-6 space-y-4">
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-heritage-primary">Skema Pembayaran</span>
+                        <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-heritage-primary">Skema Pembayaran</span>
                         <h2 class="font-serif font-bold text-xl text-charcoal">Pilih Metode Transaksi</h2>
                     </div>
 
-                    <div class="space-y-3">
+                    <div class="space-y-3 font-sans">
                         <label @click="paymentMethod = 'va'" :class="paymentMethod === 'va' ? 'bg-cream border-gold' : 'bg-parchment border-cream-border'"
                                class="block p-4 rounded-2xl border cursor-pointer transition-colors">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <input type="radio" name="payment" value="va" x-model="paymentMethod" class="text-gold-amber focus:ring-gold">
-                                    <span class="font-bold text-sm text-charcoal">Transfer Bank Otomatis (Virtual Account)</span>
+                                    <span class="font-semibold text-sm text-charcoal">Transfer Bank Otomatis (Virtual Account)</span>
                                 </div>
-                                <span class="px-2.5 py-0.5 rounded-full bg-gold-amber/30 text-heritage-primary text-[10px] font-bold uppercase">Verifikasi Cepat</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold-amber/30 text-heritage-primary text-[10px] font-semibold uppercase">Verifikasi Cepat</span>
                             </div>
-                            <p class="text-xs text-charcoal/70 mt-1.5 pl-7">Mendukung BCA, Bank Mandiri, BNI, dan BRI. Konfirmasi otomatis tanpa unggah struk manual.</p>
+                            <p class="text-xs font-normal text-charcoal/70 mt-1.5 pl-7">Mendukung BCA, Bank Mandiri, BNI, dan BRI. Konfirmasi otomatis tanpa unggah struk manual.</p>
                         </label>
 
                         <label @click="paymentMethod = 'qris'" :class="paymentMethod === 'qris' ? 'bg-cream border-gold' : 'bg-parchment border-cream-border'"
                                class="block p-4 rounded-2xl border cursor-pointer transition-colors">
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="payment" value="qris" x-model="paymentMethod" class="text-gold-amber focus:ring-gold">
-                                <span class="font-bold text-sm text-charcoal">QRIS / Dompet Digital</span>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="payment" value="qris" x-model="paymentMethod" class="text-gold-amber focus:ring-gold">
+                                    <span class="font-semibold text-sm text-charcoal">QRIS / Dompet Digital</span>
+                                </div>
                             </div>
-                            <p class="text-xs text-charcoal/70 mt-1.5 pl-7">Pindai langsung via GoPay, OVO, ShopeePay, DANA, dan seluruh Mobile Banking.</p>
+                            <p class="text-xs font-normal text-charcoal/70 mt-1.5 pl-7">Pindai langsung via GoPay, OVO, ShopeePay, DANA, dan seluruh Mobile Banking.</p>
                         </label>
 
                         <label @click="paymentMethod = 'dp'" :class="paymentMethod === 'dp' ? 'bg-cream border-gold' : 'bg-parchment border-cream-border'"
@@ -194,24 +196,24 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <input type="radio" name="payment" value="dp" x-model="paymentMethod" class="text-gold-amber focus:ring-gold">
-                                    <span class="font-bold text-sm text-charcoal">Invoice Termin: Uang Muka (DP) 50%</span>
+                                    <span class="font-semibold text-sm text-charcoal">Invoice Termin: Uang Muka (DP) 50%</span>
                                 </div>
-                                <span class="px-2.5 py-0.5 rounded-full bg-white border border-cream-border text-heritage-primary text-[10px] font-bold uppercase">Khusus Hajatan</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-white border border-cream-border text-heritage-primary text-[10px] font-semibold uppercase">Khusus Hajatan</span>
                             </div>
-                            <p class="text-xs text-charcoal/70 mt-1.5 pl-7">
-                                Bayar DP <strong class="text-charcoal" x-text="formatRupiah(Math.round(grandTotal / 2))"></strong> hari ini untuk mengunci slot dapur & armada. Sisa pelunasan H-1 acara.
+                            <p class="text-xs font-normal text-charcoal/70 mt-1.5 pl-7">
+                                Bayar DP <strong class="font-semibold text-charcoal tabular-nums" x-text="formatRupiah(Math.round(grandTotal / 2))"></strong> hari ini untuk mengunci slot dapur & armada. Sisa pelunasan H-1 acara.
                             </p>
                         </label>
                     </div>
                 </section>
             </div>
 
-            <!-- RIGHT COLUMN (5 Cols): Sticky Summary & Guarantees -->
+            <!-- RIGHT COLUMN (5 Cols) -->
             <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
                 <div class="rounded-2xl bg-white border border-cream-border p-6 shadow-ambient space-y-5">
                     <div class="flex items-center justify-between pb-4 border-b border-cream-border">
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-heritage-primary">Ringkasan Biaya</span>
+                            <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-heritage-primary">Ringkasan Biaya</span>
                             <h2 class="font-serif font-bold text-xl text-charcoal">Total Pesanan</h2>
                         </div>
                         <div class="w-10 h-10 rounded-xl bg-cream border border-cream-border flex items-center justify-center">
@@ -219,71 +221,69 @@
                         </div>
                     </div>
 
-                    <div class="space-y-3 text-sm">
+                    <div class="space-y-3 font-sans text-sm">
                         <div class="flex justify-between text-charcoal/75">
                             <span x-text="'Subtotal Menu (' + totalPax + ' Kotak/Pax)'"></span>
-                            <span class="font-semibold text-charcoal" x-text="formatRupiah(subtotal)"></span>
+                            <span class="font-semibold text-charcoal tabular-nums" x-text="formatRupiah(subtotal)"></span>
                         </div>
                         <div class="flex justify-between text-charcoal/75">
                             <span>Pengiriman Armada Bersegel</span>
-                            <span class="font-semibold text-charcoal" x-text="formatRupiah(shippingFee)"></span>
+                            <span class="font-semibold text-charcoal tabular-nums" x-text="formatRupiah(shippingFee)"></span>
                         </div>
                         <div class="flex justify-between text-charcoal/75">
                             <span>Kemasan Higienis & Cutlery Set</span>
-                            <span class="font-bold text-emerald-700">GRATIS</span>
+                            <span class="font-semibold text-emerald-700">GRATIS</span>
                         </div>
                         <div x-show="discount > 0" class="flex justify-between text-emerald-700 font-semibold">
                             <span>Potongan Voucher Hajatan</span>
-                            <span x-text="'- ' + formatRupiah(discount)"></span>
+                            <span class="tabular-nums" x-text="'- ' + formatRupiah(discount)"></span>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-cream-border flex items-baseline justify-between">
+                    <div class="pt-4 border-t border-cream-border flex items-baseline justify-between font-sans">
                         <div>
-                            <span class="font-bold text-sm text-charcoal block">Total Pembayaran</span>
+                            <span class="font-semibold text-sm text-charcoal block">Total Pembayaran</span>
                             <span class="text-[11px] text-charcoal/55">Sudah termasuk PPN & pengemasan</span>
                         </div>
-                        <span class="font-serif text-2xl sm:text-3xl font-bold text-heritage-primary" x-text="formatRupiah(grandTotal)"></span>
+                        <span class="text-2xl sm:text-3xl font-semibold text-heritage-primary tabular-nums" x-text="formatRupiah(grandTotal)"></span>
                     </div>
 
                     <!-- Voucher Input -->
-                    <div class="pt-2">
-                        <label class="block text-xs font-bold text-charcoal mb-1.5">Punya Kode Voucher Katering?</label>
+                    <div class="pt-2 font-sans">
+                        <label class="block text-xs font-semibold text-charcoal mb-1.5">Punya Kode Voucher Katering?</label>
                         <div class="flex gap-2">
-                            <input type="text" x-model="voucherCode" placeholder="CONTOH: BERKAHHAJATAN" class="flex-1 h-11 px-3.5 rounded-xl bg-parchment border border-cream-border text-xs font-semibold uppercase focus:outline-none focus:border-gold">
-                            <button type="button" @click="applyVoucher()" class="px-4 h-11 rounded-xl bg-cream hover:bg-gold-amber border border-cream-border text-xs font-bold text-charcoal transition-colors">
+                            <input type="text" x-model="voucherCode" placeholder="CONTOH: BERKAHHAJATAN" class="flex-1 h-11 px-3.5 rounded-xl bg-parchment border border-cream-border text-xs font-medium uppercase focus:outline-none focus:border-gold">
+                            <button type="button" @click="applyVoucher()" class="px-4 h-11 rounded-xl bg-cream hover:bg-gold-amber border border-cream-border text-xs font-semibold text-charcoal transition-colors">
                                 Terapkan
                             </button>
                         </div>
                     </div>
 
                     <!-- Primary & WA Actions -->
-                    <div class="space-y-2.5 pt-2">
-                        <button type="button" @click="submitOrder()" class="w-full h-12 rounded-xl bg-gold-amber hover:bg-gold text-charcoal text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.98]">
+                    <div class="space-y-2.5 pt-2 font-sans">
+                        <button type="button" @click="submitOrder()" class="w-full h-12 rounded-xl bg-gold-amber hover:bg-gold text-charcoal text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.98]">
                             <span>Konfirmasi & Lanjut Pembayaran</span>
                             <span>→</span>
                         </button>
-                        <button type="button" @click="checkoutWhatsApp()" class="w-full h-11 rounded-xl bg-white hover:bg-cream border border-cream-border text-charcoal text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                        <button type="button" @click="checkoutWhatsApp()" class="w-full h-11 rounded-xl bg-white hover:bg-cream border border-cream-border text-charcoal text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
                             <span>Pesan via WhatsApp dengan Draft Ini</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Service Guarantees Box -->
-                <div class="rounded-2xl bg-cream border border-cream-border p-6 space-y-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-heritage-primary block">Jaminan Layanan Dimas Ireng</span>
+                <div class="rounded-2xl bg-cream border border-cream-border p-6 space-y-4 font-sans">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-heritage-primary block">Jaminan Layanan Dimas Ireng</span>
                     <div class="flex items-start gap-3">
                         <x-icon.armada-box class="w-5 h-5 text-heritage-primary shrink-0 mt-0.5" />
                         <div>
-                            <h4 class="font-bold text-xs text-charcoal">Garansi Tepat Waktu 45 Menit</h4>
-                            <p class="text-xs text-charcoal/70 mt-0.5 leading-relaxed">Armada tiba di lokasi minimal 45 menit sebelum waktu hajatan dimulai.</p>
+                            <h4 class="font-sans font-semibold text-xs text-charcoal">Garansi Tepat Waktu 45 Menit</h4>
+                            <p class="text-xs font-normal text-charcoal/70 mt-0.5 leading-relaxed">Armada tiba di lokasi minimal 45 menit sebelum waktu hajatan dimulai.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <x-icon.halal-stamp class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                         <div>
-                            <h4 class="font-bold text-xs text-charcoal">100% Halal LPPOM MUI</h4>
-                            <p class="text-xs text-charcoal/70 mt-0.5 leading-relaxed">Seluruh daging, rempah marinasi, dan bahan pendukung memiliki legalitas halal murni.</p>
+                            <p class="text-xs font-normal text-charcoal/70 mt-0.5 leading-relaxed">Seluruh daging, rempah marinasi, dan bahan pendukung memiliki legalitas halal murni.</p>
                         </div>
                     </div>
                 </div>

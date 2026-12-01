@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dimas Ireng Catering — Cita Rasa Tradisi & Hajatan')</title>
 
+    <!-- Google Fonts: Playfair Display (500-700) & Inter (400-600) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -18,7 +19,7 @@
                 extend: {
                     fontFamily: {
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
                     },
                     colors: {
                         parchment: '#FDFBF7',
@@ -42,7 +43,18 @@
             }
         }
     </script>
-    <style>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+                font-weight: 400;
+                line-height: 1.6;
+                letter-spacing: -0.005em;
+            }
+            h1, h2, h3, h4, .font-serif {
+                font-family: 'Playfair Display', Georgia, serif;
+            }
+        }
         [x-cloak] { display: none !important; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -83,8 +95,8 @@
                     <svg x-show="toast.type === 'warning'" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3l9 16H3L12 3z"/></svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <p class="text-sm font-semibold text-charcoal leading-snug" x-text="toast.title"></p>
-                    <p x-show="toast.message" class="text-xs text-charcoal/70 mt-0.5 leading-relaxed" x-text="toast.message"></p>
+                    <p class="font-sans text-sm font-semibold text-charcoal leading-snug" x-text="toast.title"></p>
+                    <p x-show="toast.message" class="font-sans text-xs font-normal text-charcoal/70 mt-0.5 leading-relaxed" x-text="toast.message"></p>
                 </div>
                 <button @click="toasts = toasts.filter(t => t.id !== toast.id)" class="text-charcoal/40 hover:text-charcoal text-xs p-1">✕</button>
             </div>
